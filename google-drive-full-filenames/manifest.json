@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Google Drive Full Filenames",
+  "description": "Unwrap truncated Google Drive and Docs filenames inside their cards — on hover or always.",
+  "version": "1.6.1",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Google Drive Full Filenames",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/*",
+        "https://docs.google.com/*"
+      ],
+      "js": ["layout.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

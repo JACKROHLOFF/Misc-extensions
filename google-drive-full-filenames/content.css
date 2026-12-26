@@ -1,0 +1,44 @@
+/* Wrap Recent document titles without changing native card dimensions */
+
+html[data-gdfn-mode="hover"] .docs-homescreen-grid-item.gdfn-wrap .docs-homescreen-grid-item-title[data-gdfn-title],
+html[data-gdfn-mode="always"] .docs-homescreen-grid-item .docs-homescreen-grid-item-title[data-gdfn-title],
+html[data-gdfn-mode="hover"] [data-gdfn-title].gdfn-wrap,
+html[data-gdfn-mode="always"] [data-gdfn-title] {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+}
+
+/* Allow the white info strip to grow with wrapped title text */
+html[data-gdfn-mode="always"] .docs-homescreen-grid-item .docs-homescreen-grid-item-metadata-container:has([data-gdfn-title]),
+html[data-gdfn-mode="hover"] .docs-homescreen-grid-item.gdfn-wrap .docs-homescreen-grid-item-metadata-container {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+/*
+ * Every card in a visual row receives the height of that row's longest title.
+ * Only the white information strip is laid out; thumbnails and card dimensions
+ * keep Google's native sizing.
+ */
+.docs-homescreen-grid-item .docs-homescreen-grid-item-metadata-container[data-gdfn-row-height] {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+.docs-homescreen-grid-item .docs-homescreen-grid-item-metadata-container[data-gdfn-row-height]
+  > .docs-homescreen-grid-metadata-row {
+  flex: 0 0 auto !important;
+  margin-top: auto !important;
+}

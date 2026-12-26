@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google Drive Full Filenames</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --text: #202124;
+        --muted: #5f6368;
+        --border: #dadce0;
+        --accent: #1a73e8;
+        --bg: #fff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #e8eaed;
+          --muted: #9aa0a6;
+          --border: #5f6368;
+          --accent: #8ab4f8;
+          --bg: #292a2d;
+        }
+      }
+
+      body {
+        font-family: "Google Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 16px 18px 20px;
+        background: var(--bg);
+        color: var(--text);
+        min-width: 280px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      h1 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0 0 4px;
+      }
+
+      .note {
+        color: var(--muted);
+        margin: 0 0 14px;
+        font-size: 12px;
+      }
+
+      fieldset {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin: 0;
+        padding: 10px 12px 12px;
+      }
+
+      legend {
+        padding: 0 4px;
+        font-weight: 600;
+        font-size: 12px;
+      }
+
+      label {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        padding: 8px 4px;
+        cursor: pointer;
+      }
+
+      label + label {
+        border-top: 1px solid var(--border);
+      }
+
+      input[type="radio"] {
+        margin-top: 2px;
+        accent-color: var(--accent);
+      }
+
+      .label-title {
+        font-weight: 500;
+      }
+
+      .label-desc {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+      }
+
+      .status {
+        margin-top: 12px;
+        min-height: 1.2em;
+        color: var(--accent);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Google Drive Full Filenames</h1>
+    <p class="note">
+      Full names wrap inside the existing card. Nothing floats over other files.
+    </p>
+
+    <fieldset>
+      <legend>Display mode</legend>
+      <label>
+        <input type="radio" name="displayMode" value="always" checked />
+        <span>
+          <div class="label-title">Always show full name</div>
+          <div class="label-desc">Keep every name wrapped inside its card.</div>
+        </span>
+      </label>
+      <label>
+        <input type="radio" name="displayMode" value="hover" />
+        <span>
+          <div class="label-title">On hover</div>
+          <div class="label-desc">Keep truncated names until you hover the card.</div>
+        </span>
+      </label>
+    </fieldset>
+
+    <div class="status" id="status" aria-live="polite"></div>
+    <script src="settings.js"></script>
+  </body>
+</html>
