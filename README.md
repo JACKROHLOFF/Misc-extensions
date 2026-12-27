@@ -6,7 +6,7 @@ Small Chrome extensions that fix everyday annoyances, one per folder.
 | --- | --- |
 | [Google Drive Full Filenames](google-drive-full-filenames) | Shows long file names in full in Google Drive and Docs, so similar files are easy to tell apart |
 
-<!-- Screenshot: a row of Google Docs cards with long, made-up file names shown in full. Save it as docs/drive.png and replace this comment with ![Full file names in Google Docs](docs/drive.png) -->
+![Settings for Google Drive Full Filenames: always show full names, or only on hover](docs/drive-popup.png)
 
 ## Install
 
